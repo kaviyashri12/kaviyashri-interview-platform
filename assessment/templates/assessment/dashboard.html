@@ -1,0 +1,62 @@
+{% extends 'assessment/base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="card" style="padding: 32px;">
+    <h2>Welcome to SkillBridge &amp; CareerForge</h2>
+    <p>Jump right in using one of the three assessment modules below.</p>
+</div>
+
+<!-- Assessment Modules -->
+<div class="grid grid-3" style="margin-top: 24px;">
+    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <h2>Technical Assessment</h2>
+            <p>Practice programming, database, networking and system design questions across multiple technologies and difficulty levels.</p>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="badge">Python</span>
+                <span class="badge">Java</span>
+                <span class="badge">Databases</span>
+                <span class="badge">OS</span>
+                <span class="badge">Networking</span>
+            </div>
+        </div>
+        <a class="btn" href="{% url 'technical_home' %}" style="margin-top: 20px; display: inline-flex; align-items: center; justify-content: center;">Start Technical Test</a>
+    </div>
+
+    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <h2>Aptitude &amp; Reasoning</h2>
+            <p>Sharpen your quantitative, verbal, and logical reasoning skills with timed practice tests.</p>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="badge">Quantitative</span>
+                <span class="badge">Logical</span>
+                <span class="badge">Verbal</span>
+                <span class="badge">Time Management</span>
+            </div>
+        </div>
+        <a class="btn" href="{% url 'aptitude_home' %}" style="margin-top: 20px; display: inline-flex; align-items: center; justify-content: center;">Start Aptitude Test</a>
+    </div>
+
+    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <h2>Mock Interview</h2>
+            <p>Practice AI-powered mock interviews for HR, technical, and behavioral rounds with feedback.</p>
+            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <span class="badge">HR</span>
+                <span class="badge">Technical</span>
+                <span class="badge">Behavioral</span>
+                <span class="badge">Feedback</span>
+            </div>
+        </div>
+        <a class="btn" href="{% url 'mock_home' %}" style="margin-top: 20px; display: inline-flex; align-items: center; justify-content: center;">Start Mock Interview</a>
+    </div>
+</div>
+
+<!-- Progress & Results -->
+<div class="card" style="margin-top: 40px;">
+    <h2>Track Your Progress</h2>
+    <p>View your past test scores, monitor improvement over time, and see your readiness level.</p>
+    <a class="btn" href="{% url 'progress_page' %}" style="margin-top: 18px;">View Progress</a>
+</div>
+{% endblock %}

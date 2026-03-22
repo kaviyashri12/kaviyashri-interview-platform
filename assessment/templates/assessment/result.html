@@ -1,0 +1,24 @@
+{% extends 'assessment/base.html' %}
+{% block title %}Result{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Result Summary</h2>
+    <p><strong>Type:</strong> {{ session.test_type|title }}</p>
+    <p><strong>Category:</strong> {{ session.category }}</p>
+    <p><strong>Score:</strong> {{ session.score }} / {{ session.total_questions }}</p>
+    <br>
+
+    {% for answer in answers %}
+        <div class="question-block">
+            <p><strong>Question:</strong> {{ answer.question_text }}</p>
+            <p><strong>Your Answer:</strong> {{ answer.student_answer }}</p>
+            <p><strong>Correct / Ideal Answer:</strong> {{ answer.correct_answer }}</p>
+            <p><strong>Feedback:</strong> {{ answer.feedback }}</p>
+            <p><strong>Marks:</strong> {{ answer.score }}</p>
+        </div>
+    {% endfor %}
+
+    <a href="/assessment/progress/" class="btn">View Progress</a>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'assessment/base.html' %}
+{% block title %}Progress{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Progress Tracking & Insights</h2>
+    <p><strong>Readiness Level:</strong> <span class="badge">{{ readiness }}</span></p>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <h3>Technical</h3>
+        <p>Attempts: {{ technical_count }}</p>
+        <p>Average Score: {{ technical_avg }}</p>
+    </div>
+    <div class="card">
+        <h3>Aptitude</h3>
+        <p>Attempts: {{ aptitude_count }}</p>
+        <p>Average Score: {{ aptitude_avg }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Mock Interview</h3>
+    <p>Attempts: {{ mock_count }}</p>
+    <p>Average Score: {{ mock_avg }}</p>
+</div>
+
+<div class="card">
+    <h3>Recent Sessions</h3>
+    {% for s in recent_sessions %}
+        <div class="question-block">
+            <p><strong>{{ s.test_type|title }}</strong> - {{ s.category }}</p>
+            <p>Score: {{ s.score }}</p>
+            <p>Date: {{ s.started_at }}</p>
+        </div>
+    {% empty %}
+        <p>No sessions found yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

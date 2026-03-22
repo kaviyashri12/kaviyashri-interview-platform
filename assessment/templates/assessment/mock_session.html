@@ -1,0 +1,63 @@
+{% extends 'assessment/base.html' %}
+{% block title %}Mock Interview{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Mock Interview</h2>
+    <p><span class="badge">{{ role }}</span> <span class="badge">{{ interview_type }}</span></p>
+    <div class="timer" id="timer">Time Left: 60:00</div>
+
+    <form method="post" action="{% url 'submit_mock' %}" id="testForm">
+        {% csrf_token %}
+        <input type="hidden" name="role" value="{{ role }}">
+
+        {% if questions %}
+            <div class="card" style="margin-bottom: 18px;">
+                <h3>Mock Interview Questions</h3>
+                {% for q in questions %}
+                    <input type="hidden" name="question_ids" value="{{ q.id }}">
+                    <div class="question-block" style="margin-bottom: 12px;">
+                        <p><strong>{{ forloop.counter }}. {{ q.question_text }}</strong></p>
+                        <textarea name="question_{{ q.id }}" rows="3" style="width:100%;" placeholder="Your answer..."></textarea>
+                    </div>
+                {% endfor %}
+                <button class="btn" type="submit">Submit Mock Interview</button>
+            </div>
+        {% else %}
+            <div class="card" style="margin-bottom: 18px;">
+                <p>No mock questions are available for this role/type yet.</p>
+            </div>
+        {% endif %}
+
+<div class="grid-2">
+    <div class="card">
+        <h3>Technical</h3>
+        <p>Attempts: {{ technical_count }}</p>
+        <p>Average Score: {{ technical_avg }}</p>
+    </div>
+    <div class="card">
+        <h3>Aptitude</h3>
+        <p>Attempts: {{ aptitude_count }}</p>
+        <p>Average Score: {{ aptitude_avg }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Mock Interview</h3>
+    <p>Attempts: {{ mock_count }}</p>
+    <p>Average Score: {{ mock_avg }}</p>
+</div>
+
+<div class="card">
+    <h3>Recent Sessions</h3>
+    {% for s in recent_sessions %}
+        <div class="question-block">
+            <p><strong>{{ s.test_type|title }}</strong> - {{ s.category }}</p>
+            <p>Score: {{ s.score }}</p>
+            <p>Date: {{ s.started_at }}</p>
+        </div>
+    {% empty %}
+        <p>No sessions found yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'assessment/base.html' %}
+{% block title %}Aptitude Test{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Aptitude &amp; Reasoning Test</h2>
+    <p><span class="badge">{{ section }}</span> <span class="badge">{{ difficulty }}</span></p>
+    <div class="timer" id="timer" data-start-time="{{ timer_seconds|default:'3600' }}">Time Left: 60:00</div>
+
+    <form method="post" action="{% url 'submit_aptitude' %}" id="testForm">
+        {% csrf_token %}
+        <input type="hidden" name="section" value="{{ section }}">
+
+        {% for q in questions %}
+            <input type="hidden" name="question_ids" value="{{ q.id }}">
+            <div class="card" style="margin-bottom: 18px;">
+                <p><strong>{{ forloop.counter }}. {{ q.question_text }}</strong></p>
+                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.option_a }}"> {{ q.option_a }}</label><br>
+                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.option_b }}"> {{ q.option_b }}</label><br>
+                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.option_c }}"> {{ q.option_c }}</label><br>
+                <label><input type="radio" name="question_{{ q.id }}" value="{{ q.option_d }}"> {{ q.option_d }}</label>
+            </div>
+        {% endfor %}
+
+        <button class="btn" type="submit">Submit Test</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const timerEl = document.getElementById('timer');
+    const timeLeft = Number(timerEl?.dataset?.startTime) || 3600;
+    const form = document.getElementById('testForm');
+
+    if (!timerEl || !form) {
+        console.warn('Timer or form element not found; skipping countdown.');
+        return;
+    }
+
+    let remaining = timeLeft;
+    let intervalId;
+
+    function updateTimer() {
+        if (remaining <= 0) {
+            clearInterval(intervalId);
+            form.submit();
+            return;
+        }
+
+        const minutes = Math.floor(remaining / 60);
+        const seconds = remaining % 60;
+        timerEl.textContent = `Time Left: ${minutes}:${String(seconds).padStart(2, '0')}`;
+        remaining -= 1;
+    }
+
+    form.addEventListener('submit', () => {
+        clearInterval(intervalId);
+    });
+
+    intervalId = setInterval(updateTimer, 1000);
+    updateTimer();
+})();
+</script>
+{% endblock %}

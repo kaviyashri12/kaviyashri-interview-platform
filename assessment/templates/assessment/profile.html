@@ -1,0 +1,16 @@
+{% extends 'assessment/base.html' %}
+{% block title %}Your Profile{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Your Profile</h2>
+    <p>This is a placeholder profile page. You can extend this with resume uploads, LinkedIn/GitHub links and AI skill profiling.</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Joined:</strong> {{ user.date_joined }}</p>
+
+    <div style="margin-top: 20px;">
+        <a class="btn" href="{% url 'dashboard' %}">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

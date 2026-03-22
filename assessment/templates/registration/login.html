@@ -1,0 +1,33 @@
+{% extends 'assessment/base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 520px; margin: 40px auto;">
+    <h2>Login</h2>
+    <p>Please log in to access the assessment dashboard.</p>
+
+    {% if form.errors %}
+        <div style="background: rgba(220, 38, 38, 0.1); border: 1px solid rgba(220, 38, 38, 0.4); padding: 12px 16px; border-radius: 12px; margin-bottom: 18px;">
+            <strong>Login failed.</strong> Please check your credentials and try again.
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="margin-bottom: 14px;">
+            <label for="id_username">Username</label><br>
+            {{ form.username }}
+        </div>
+        <div style="margin-bottom: 18px;">
+            <label for="id_password">Password</label><br>
+            {{ form.password }}
+        </div>
+
+        <input type="hidden" name="next" value="{{ next }}" />
+
+        <button class="btn" type="submit" style="width: 100%;">Login</button>
+    </form>
+
+    <p style="margin-top: 18px; color: #64748b; font-size: 0.95rem;">No account yet? <a href="/accounts/register/">Register</a>.</p>
+</div>
+{% endblock %}
